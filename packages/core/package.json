@@ -28,7 +28,7 @@
   },
   "dependencies": {
     "picomatch": "^4.0.7",
-    "re2js": "^2.10.0",
+    "re2js": "^2.11.0",
     "yaml": "^2.9.1"
   },
   "devDependencies": {
