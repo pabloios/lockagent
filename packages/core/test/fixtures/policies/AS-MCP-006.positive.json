@@ -1,0 +1,1 @@
+{"mcpServers":{"latest":{"command":"npx","args":["-y","some-pkg@latest"]},"unversioned":{"command":"npx","args":["some-pkg"]}}}
