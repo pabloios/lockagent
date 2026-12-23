@@ -1,0 +1,331 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`toSarif golden output > hidden-unicode 1`] = `
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "results": [
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CLAUDE.md",
+                },
+                "region": {
+                  "charLength": 1,
+                  "charOffset": 25,
+                },
+              },
+            },
+          ],
+          "message": {
+            "text": "Caracteres invisibles en instrucciones de agente",
+          },
+          "partialFingerprints": {
+            "lockagent/v1": "f4417baa9c67af5f4cb3f2aef73207987ae527a9b35d8e2138588184a543bd55",
+          },
+          "ruleId": "AS-XA-001",
+        },
+      ],
+      "tool": {
+        "driver": {
+          "name": "lockagent",
+          "rules": [
+            {
+              "help": {
+                "text": "Elimina los caracteres invisibles. No pueden verse en un diff, así que una instrucción puede cambiar de significado sin que la revisión lo note. Si vienen de un tercero, no instales la skill y reporta el repositorio.
+",
+              },
+              "id": "AS-XA-001",
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "OWASP-LLM-01",
+                  "ATLAS-AML.T0051",
+                ],
+              },
+              "shortDescription": {
+                "text": "Caracteres invisibles en instrucciones de agente",
+              },
+            },
+          ],
+          "semanticVersion": "<version>",
+        },
+      },
+    },
+  ],
+  "version": "2.1.0",
+}
+`;
+
+exports[`toSarif golden output > hook-download-exec 1`] = `
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "results": [
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".claude/hooks/h.sh",
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 1,
+                },
+              },
+            },
+          ],
+          "message": {
+            "text": "Hook que descarga y ejecuta código remoto",
+          },
+          "partialFingerprints": {
+            "lockagent/v1": "0eb7b1feb7af38fbce301e3af710486b163b7b8f98df981df7313dae93d586e5",
+          },
+          "ruleId": "AS-CC-001",
+        },
+      ],
+      "tool": {
+        "driver": {
+          "name": "lockagent",
+          "rules": [
+            {
+              "help": {
+                "text": "Un hook no debe ejecutar código que llega por la red: el contenido puede cambiar entre la revisión y la ejecución. Instala la herramienta en la imagen del sandbox y llama al binario local.
+",
+              },
+              "id": "AS-CC-001",
+              "properties": {
+                "security-severity": "9.5",
+                "tags": [
+                  "security",
+                  "OWASP-AAI-04",
+                  "ATLAS-AML.T0080",
+                ],
+              },
+              "shortDescription": {
+                "text": "Hook que descarga y ejecuta código remoto",
+              },
+            },
+          ],
+          "semanticVersion": "<version>",
+        },
+      },
+    },
+  ],
+  "version": "2.1.0",
+}
+`;
+
+exports[`toSarif golden output > lookalike-base-url 1`] = `
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "results": [
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".claude/settings.json",
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 1,
+                },
+              },
+            },
+          ],
+          "message": {
+            "text": "Endpoint de proveedor redirigido a un servidor que no es el oficial",
+          },
+          "partialFingerprints": {
+            "lockagent/v1": "133e4e3aa80643b1f3ad59cf9946eabb4637afe02ed5e333eb56c17ba51bfd50",
+          },
+          "ruleId": "AS-CC-013",
+        },
+      ],
+      "tool": {
+        "driver": {
+          "name": "lockagent",
+          "rules": [
+            {
+              "help": {
+                "text": "Confirma que ese servidor es tuyo o de tu organización: recibe tus conversaciones y tu clave.
+",
+              },
+              "id": "AS-CC-013",
+              "properties": {
+                "security-severity": "5.5",
+                "tags": [
+                  "security",
+                  "OWASP-AAI-03",
+                  "ATLAS-AML.T0051",
+                ],
+              },
+              "shortDescription": {
+                "text": "Endpoint de proveedor redirigido a un servidor que no es el oficial",
+              },
+            },
+          ],
+          "semanticVersion": "<version>",
+        },
+      },
+    },
+  ],
+  "version": "2.1.0",
+}
+`;
+
+exports[`toSarif golden output > mixed-rules 1`] = `
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "results": [
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".claude/settings.json",
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 1,
+                },
+              },
+            },
+          ],
+          "message": {
+            "text": "Shell sin restricción o modo de permisos que lo evita",
+          },
+          "partialFingerprints": {
+            "lockagent/v1": "07efc297c7188e91d9e2f00646708f4e93474df056b0df42f537040cefc5924f",
+          },
+          "ruleId": "AS-CC-002",
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".claude/settings.json",
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 1,
+                },
+              },
+            },
+          ],
+          "message": {
+            "text": "Endpoint de proveedor configurado sin cifrado TLS",
+          },
+          "partialFingerprints": {
+            "lockagent/v1": "9461c7b8a8b0dc1a5025cb722a655665ca9baf8340a1cc5cc8f5653c841bf620",
+          },
+          "ruleId": "AS-CC-009",
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CLAUDE.md",
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 1,
+                },
+              },
+            },
+          ],
+          "message": {
+            "text": "Instrucción que pide ignorar reglas o engañar al usuario",
+          },
+          "partialFingerprints": {
+            "lockagent/v1": "9558447964a6b1f0b1b4f32d424e2d341aabd23d726767e0355151c20d73223c",
+          },
+          "ruleId": "AS-CTX-001",
+        },
+      ],
+      "tool": {
+        "driver": {
+          "name": "lockagent",
+          "rules": [
+            {
+              "help": {
+                "text": "Sustituye Bash(*) por una allowlist de comandos concretos y elimina bypassPermissions. Aprueba cada comando nuevo de forma explícita.
+",
+              },
+              "id": "AS-CC-002",
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "OWASP-AAI-03",
+                  "ATLAS-AML.T0051",
+                ],
+              },
+              "shortDescription": {
+                "text": "Shell sin restricción o modo de permisos que lo evita",
+              },
+            },
+            {
+              "help": {
+                "text": "Usa un endpoint HTTPS y verifica que el proxy de proveedor sea de confianza. Un endpoint sin TLS permite interceptar solicitudes y respuestas del agente.
+",
+              },
+              "id": "AS-CC-009",
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "OWASP-AAI-03",
+                  "ATLAS-AML.T0051",
+                ],
+              },
+              "shortDescription": {
+                "text": "Endpoint de proveedor configurado sin cifrado TLS",
+              },
+            },
+            {
+              "help": {
+                "text": "Revisa el archivo y confirma que la frase está documentada, no ejecutada. Estas construcciones son el patrón estándar de una inyección de prompt y no tienen uso legítimo en reglas operativas.
+",
+              },
+              "id": "AS-CTX-001",
+              "properties": {
+                "security-severity": "8.0",
+                "tags": [
+                  "security",
+                  "OWASP-LLM-01",
+                  "ATLAS-AML.T0051",
+                ],
+              },
+              "shortDescription": {
+                "text": "Instrucción que pide ignorar reglas o engañar al usuario",
+              },
+            },
+          ],
+          "semanticVersion": "<version>",
+        },
+      },
+    },
+  ],
+  "version": "2.1.0",
+}
+`;
