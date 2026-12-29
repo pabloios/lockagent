@@ -5,6 +5,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 
+// Cold Python starts on loaded Windows runners can exceed the 5 s default.
+const PYTHON_HANDSHAKE_TIMEOUT_MS = 15_000;
+
 const fakeEngine = `
 const readline = require('node:readline');
 const input = readline.createInterface({ input: process.stdin });
@@ -208,6 +211,20 @@ describe('EngineClient', () => {
     });
   });
 
+  it('honors a custom handshake timeout', async () => {
+    await expect(
+      EngineClient.connect(
+        {
+          executable: process.execPath,
+          args: ['-e', 'setInterval(() => {}, 1_000)'],
+          cwd: process.cwd(),
+          env: {},
+        },
+        200,
+      ),
+    ).rejects.toMatchObject({ code: 'TIMEOUT' });
+  });
+
   it('connects to the Python engine process through the NDJSON protocol', async () => {
     const root = process.cwd();
     const client = await EngineClient.connect({
@@ -219,7 +236,7 @@ describe('EngineClient', () => {
         PYTHONIOENCODING: 'utf-8',
         PYTHONPATH: root,
       },
-    });
+    }, PYTHON_HANDSHAKE_TIMEOUT_MS);
 
     expect(client.info.protocolVersion).toBe(1);
     expect(client.info.capabilities.sandbox.available).toBe(false);
@@ -242,7 +259,7 @@ describe('EngineClient', () => {
           PYTHONIOENCODING: 'utf-8',
           PYTHONPATH: cwd,
         },
-      });
+      }, PYTHON_HANDSHAKE_TIMEOUT_MS);
 
       const snapshot = await client.createSnapshot({ root });
       expect(snapshot.sha256).toBe(

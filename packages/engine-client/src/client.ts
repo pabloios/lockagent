@@ -135,10 +135,13 @@ export class EngineClient {
     return this.engineInfo;
   }
 
-  static async connect(config: EngineLaunchConfig): Promise<EngineClient> {
+  static async connect(
+    config: EngineLaunchConfig,
+    handshakeTimeoutMs = HANDSHAKE_TIMEOUT_MS,
+  ): Promise<EngineClient> {
     const client = new EngineClient(config);
     try {
-      const info = await client.send('engine.info', {}, HANDSHAKE_TIMEOUT_MS);
+      const info = await client.send('engine.info', {}, handshakeTimeoutMs);
       client.engineInfo = parseEngineInfo(info);
       return client;
     } catch (error) {
