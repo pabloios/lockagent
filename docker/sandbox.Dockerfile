@@ -1,4 +1,4 @@
-FROM python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+FROM python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a
 RUN apt-get update && apt-get install -y --no-install-recommends strace && rm -rf /var/lib/apt/lists/*
 COPY --chmod=0444 engine/sandbox.py engine/mcp_probe.py engine/egress_proxy.py engine/egress_policy.py engine/egress_tls.py /opt/lockagent/engine/
 RUN chmod 0555 /opt/lockagent /opt/lockagent/engine \
